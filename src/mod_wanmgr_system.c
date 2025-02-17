@@ -49,7 +49,6 @@
 #include <amxm/amxm.h>
 #define ME                      "mod-wmmsys-sys"
 #define MOD_WANMGR_SYSTEM_CTRL  "mod-wmmsys-ctrl"
-static amxm_module_t* mod = NULL;
 /**
  * @brief           request_system_update
  *
@@ -81,6 +80,7 @@ exit:
 static AMXM_CONSTRUCTOR mod_wanmgr_system_start(void) {
     SAH_TRACEZ_INFO(ME, "mod-wanmgr-system start.");
     amxm_shared_object_t* so = amxm_so_get_current();
+    amxm_module_t* mod = NULL;
 
     amxm_module_register(&mod, so, MOD_WANMGR_SYSTEM_CTRL);
     amxm_module_add_function(mod, "request-system-update", request_system_update);

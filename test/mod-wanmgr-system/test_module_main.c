@@ -39,7 +39,7 @@
 int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_can_load_module),
-        cmocka_unit_test(test_request_system_update_vaild),
+        cmocka_unit_test(test_request_system_update_valid),
         cmocka_unit_test(test_request_system_update_null_args),
         cmocka_unit_test(test_has_functions),
         cmocka_unit_test(test_can_close_module),

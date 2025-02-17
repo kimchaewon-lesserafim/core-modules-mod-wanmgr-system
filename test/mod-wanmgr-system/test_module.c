@@ -73,7 +73,7 @@
  *
  * @param state [UNUSED] Test state parameter.
  */
-void test_request_system_update_vaild(UNUSED void** state) {
+void test_request_system_update_valid(UNUSED void** state) {
     amxc_var_t args;
     amxc_var_t ret;
 

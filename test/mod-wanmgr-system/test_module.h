@@ -37,7 +37,7 @@ int test_setup(void** state);
 int test_teardown(void** state);
 
 void test_can_load_module(void** state);
-void test_request_system_update_vaild(void** state);
+void test_request_system_update_valid(void** state);
 void test_request_system_update_null_args(void** state);
 void test_has_functions(void** state);
 void test_can_close_module(void** state);
