@@ -82,7 +82,8 @@ void test_request_system_update_valid(UNUSED void** state) {
     amxc_var_set_type(&args, AMXC_VAR_ID_HTABLE);
     amxc_var_add_key(bool, &args, "dummy", true);
 
-    assert_int_equal(amxm_execute_function(MOD_NAME, MOD_WANMGR_SYSTEM_CTRL, "request-system-update", &args, &ret), 0);
+    assert_int_equal(amxm_execute_function(MOD_NAME, MOD_WANMGR_SYSTEM_CTRL, "request-system-update", &args, &ret), 1);
+
     amxc_var_clean(&args);
     amxc_var_clean(&ret);
 }

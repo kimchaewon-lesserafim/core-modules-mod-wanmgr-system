@@ -62,12 +62,29 @@
 static int request_system_update(UNUSED const char* function_name, amxc_var_t* args, UNUSED amxc_var_t* ret) {
 
     amxd_status_t rv = amxd_status_unknown_error;
-
     when_null_trace(args, exit, ERROR, "args is NULL");
-    rv = amxd_status_ok;
+    amxb_bus_ctx_t* bus_ctx = NULL;
+    amxc_var_t data;
+    amxc_var_t ret1;
 
-    /* TODO : Custom functions can be added here for future use */
+    amxc_var_init(&data);
+    amxc_var_set_type(&data, AMXC_VAR_ID_HTABLE);
+    amxc_var_init(&ret1);
+
+    /* Any Custom functions can be added here for future use */
+
+    bus_ctx = amxb_be_who_has("Device.");
+    when_null_trace(bus_ctx, exit, ERROR, "Failed to get the context bus.");
+
+    amxc_var_add_key(cstring_t, &data, "Cause", "LocalReboot");
+    amxc_var_add_key(cstring_t, &data, "Reason", "WanModeMGR");
+    SAH_TRACEZ_ERROR(ME, "Calling device.reboot from WMM");
+    rv = amxb_call(bus_ctx, "Device.", "Reboot", &data, &ret1, 5);
+    when_failed_trace(rv, exit, ERROR, "Failed to call Device.Reboot(): %d", rv);
+
 exit:
+    amxc_var_clean(&data);
+    amxc_var_clean(&ret1);
     return rv;
 }
 

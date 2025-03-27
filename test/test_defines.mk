@@ -19,7 +19,7 @@ CFLAGS += -Werror -Wall -Wextra -Wno-attributes\
 
 LDFLAGS += -fkeep-inline-functions -fkeep-static-functions \
 		   $(shell pkg-config --libs cmocka) \
-		   -lamxc -lamxj -lamxm -lamxo -lamxp -lsahtrace
+		   -lamxc -lamxj -lamxm -lamxo -lamxp -lamxb -lamxd -lsahtrace
 
 # Set to 1 enable SaH traces
 ENABLE_TRACES := 0
