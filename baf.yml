@@ -10,7 +10,7 @@ urls:
 
 licenses:
   - name: "BSD-2-Clause-Patent"
-  - holder: "AT&T Intellectual Property"
+  - holder: "AT&T"
 
 configs:
   CONFIG_SAH_MOD_WANMGR_SYSTEM:
