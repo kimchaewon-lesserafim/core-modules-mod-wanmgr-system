@@ -1,7 +1,7 @@
 /**
  * @file test_module.c
  *
- * @brief This file contains unit test of network selector
+ * @brief This file contains unit test of mod wanmgr system
  *
  * @copyright Copyright (c) 2024, AT&T Intellectual Property. All other rights reserved.
  *
@@ -65,6 +65,34 @@
 #define ME                      "mod-wmmsys-sys"
 #define MOD_WANMGR_SYSTEM_CTRL  "mod-wmmsys-ctrl"
 
+static amxd_dm_t dm;
+static amxo_parser_t parser;
+static amxb_bus_ctx_t* bus_ctx = NULL;
+amxd_object_t* root = NULL;
+
+amxd_dm_t* get_dm(void);
+
+/**
+ * @brief Get the data management (DM) context.
+ *
+ * Returns a pointer to the DM context used for managing data operations.
+ *
+ * @return amxd_dm_t* Pointer to the DM context.
+ */
+amxd_dm_t* get_dm(void) {
+    return &dm;
+}
+
+static amxd_status_t _reboot(UNUSED amxd_object_t* object,
+                                  UNUSED amxd_param_t* param,
+                                  UNUSED amxd_action_t reason,
+                                  UNUSED const amxc_var_t* const args,
+                                  UNUSED amxc_var_t* const retval,
+                                  UNUSED void* priv) {
+
+    return amxd_status_ok;
+}
+
 /**
  * @brief Test `request-system-update` with valid inputs.
  *
@@ -82,7 +110,7 @@ void test_request_system_update_valid(UNUSED void** state) {
     amxc_var_set_type(&args, AMXC_VAR_ID_HTABLE);
     amxc_var_add_key(bool, &args, "dummy", true);
 
-    assert_int_equal(amxm_execute_function(MOD_NAME, MOD_WANMGR_SYSTEM_CTRL, "request-system-update", &args, &ret), 1);
+    assert_int_equal(amxm_execute_function(MOD_NAME, MOD_WANMGR_SYSTEM_CTRL, "request-system-update", &args, &ret), 0);
 
     amxc_var_clean(&args);
     amxc_var_clean(&ret);
@@ -106,13 +134,13 @@ void test_has_functions(UNUSED void** state) {
     assert_true(amxm_has_function(MOD_NAME, MOD_WANMGR_SYSTEM_CTRL, "request-system-update"));
 }
 
-// Loading the network selector module
+// Loading the mod wanmgr system module
 void test_can_load_module(UNUSED void** state) {
     amxm_shared_object_t* so = NULL;
     assert_int_equal(amxm_so_open(&so, MOD_NAME, MOD_PATH), 0);
 }
 
-// unloading the network selector module
+// unloading the mod wanmgr system module
 void test_can_close_module(UNUSED void** state) {
     assert_int_equal(amxm_close_all(), 0);
 }
@@ -123,9 +151,29 @@ int test_setup(UNUSED void** state) {
     sahTraceSetLevel(500);
     sahTraceAddZone(500, "mod-wanmgr-system");
 #endif
+    amxd_dm_init(&dm);
+    amxo_parser_init(&parser);
+    root = amxd_dm_get_root(&dm);
+    assert_non_null(root);
+
+    assert_int_equal(amxo_resolver_ftab_add(&parser, "Reboot", AMXO_FUNC(_reboot)), 0);
+    system("ubusd &");
+    assert_int_equal(amxb_be_load("/usr/bin/mods/amxb/mod-amxb-ubus.so"), 0);
+    assert_int_equal(amxb_connect(&bus_ctx, "ubus:"), 0);
+    amxb_set_access(bus_ctx, amxd_dm_access_public);
+    amxb_register(bus_ctx, &dm);
+    amxo_parser_parse_file(&parser, "../mocks/datamodel/remote_dm.odl", root);
+
     return 0;
 }
 
 int test_teardown(UNUSED void** state) {
+    /* Stopping the the ubusd process
+     * in the test teardown */
+    system("killall ubusd");
+    amxb_be_remove_all();
+    amxo_parser_clean(&parser);
+    amxd_dm_clean(&dm);
+
     return 0;
 }

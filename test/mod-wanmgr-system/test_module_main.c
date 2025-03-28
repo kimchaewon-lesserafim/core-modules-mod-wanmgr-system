@@ -1,7 +1,7 @@
 /**
  * @file test_module.c
  *
- * @brief This file contains unit test of network selector
+ * @brief This file contains unit test of mod wanmgr system
  *
  * @copyright Copyright (c) 2024, AT&T Intellectual Property. All other rights reserved.
  *
