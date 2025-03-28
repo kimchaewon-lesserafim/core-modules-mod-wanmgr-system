@@ -1,0 +1,9 @@
+**/openwrt/*
+**/output/*
+*.tar.gz
+*.deb
+*.out
+.clangd/
+run_test
+/test/modules_under_test/
+.vscode
