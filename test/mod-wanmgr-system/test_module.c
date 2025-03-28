@@ -84,11 +84,11 @@ amxd_dm_t* get_dm(void) {
 }
 
 static amxd_status_t _reboot(UNUSED amxd_object_t* object,
-                                  UNUSED amxd_param_t* param,
-                                  UNUSED amxd_action_t reason,
-                                  UNUSED const amxc_var_t* const args,
-                                  UNUSED amxc_var_t* const retval,
-                                  UNUSED void* priv) {
+                             UNUSED amxd_param_t* param,
+                             UNUSED amxd_action_t reason,
+                             UNUSED const amxc_var_t* const args,
+                             UNUSED amxc_var_t* const retval,
+                             UNUSED void* priv) {
 
     return amxd_status_ok;
 }
