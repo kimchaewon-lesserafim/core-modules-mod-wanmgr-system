@@ -24,6 +24,7 @@ all:
 
 clean:
 	$(MAKE) -C src clean
+	$(MAKE) -C test clean
 
 install: all
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(DEST)/usr/lib/amx/modules/$(COMPONENT).so

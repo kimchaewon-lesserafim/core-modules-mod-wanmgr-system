@@ -2,7 +2,7 @@
 
 # Introduction
 
-First off, thank you for considering contributing to mod-autosensing and the [Ambiorix](https://gitlab.com/prpl-foundation/components/ambiorix) project. It's people like you that makes [Ambiorix](https://gitlab.com/prpl-foundation/components/ambiorix) such a great set of tools and libraries.
+First off, thank you for considering contributing to mod-wanmgr-system and the [Ambiorix](https://gitlab.com/prpl-foundation/components/ambiorix) project. It's people like you that makes [Ambiorix](https://gitlab.com/prpl-foundation/components/ambiorix) such a great set of tools and libraries.
 
 Following these guidelines helps to communicate that you respect the time of the developers managing and developing this open source project. In return, they should reciprocate that respect in addressing your issue, assessing changes, and helping you finalize your merge requests.
 
@@ -51,4 +51,4 @@ Make sure to answer these five questions:
 
 # How to suggest a feature or enhancement
 
-If you find yourself wishing for a feature that doesn't exist in Ambiorix (in general) or mod-autosensing (specific), you are probably not alone. Open an issue/ticket which describes the feature you would like to see, why you need it, and how it should work.
+If you find yourself wishing for a feature that doesn't exist in Ambiorix (in general) or mod-wanmgr-system (specific), you are probably not alone. Open an issue/ticket which describes the feature you would like to see, why you need it, and how it should work.
