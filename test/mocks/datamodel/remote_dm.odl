@@ -1,0 +1,12 @@
+%config {
+    import-dbg = true;
+    dm-eventing-enabled = true;
+    dm-events-before-start = true;
+    include-dirs = [
+	".",
+        "./device-mngr"
+    ];
+}
+
+include "device-mngr/tr181-device_definition.odl";
+include "device-mngr/tr181-device_defaults.odl";
