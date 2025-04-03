@@ -3,13 +3,14 @@ short_description: "SoC module wan-manager handles system level changes"
 long_description: "This module is used by the wan-manager, handles system level changes  and mostly is dependent on vendor requirement"
 
 type: module
-category: amx
+category: other
 
 urls:
   opensource: "https://gitlab.com/prpl-foundation/components/core/modules/mod-wanmgr-system"
 
 licenses:
   - name: "BSD-2-Clause-Patent"
+    holder: "AT&T"
 
 configs:
   CONFIG_SAH_MOD_WANMGR_SYSTEM:
