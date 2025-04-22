@@ -100,10 +100,30 @@ static int request_system_update(UNUSED const char* function_name, amxc_var_t* a
     amxb_bus_ctx_t* bus_ctx = NULL;
     amxc_var_t data;
     amxc_var_t ret1;
+    const char* script_path = "/usr/sbin/sfp_change_handler.sh"; // Path to the script file
+    char command[256]; // Buffer to hold the command to execute the script
 
     amxc_var_init(&data);
     amxc_var_set_type(&data, AMXC_VAR_ID_HTABLE);
     amxc_var_init(&ret1);
+
+    /* Check if the script file exists */
+    if (access(script_path, F_OK) == 0) {
+        SAH_TRACEZ_INFO(ME, "Script file found: %s. Executing script.", script_path);
+
+        /* Retrieve the value from `data` (example: "Reason" key) */
+        const char* sfp_type = GET_CHAR(&data, "SFPType");
+        if (sfp_type != NULL) {
+        /* Execute the script with the retrieved value as an argument */
+            snprintf(command, sizeof(command), "%s %s", script_path, sfp_type);
+            int script_status = system(command);
+            if (script_status != 0) {
+                SAH_TRACEZ_ERROR(ME, "Failed to execute script: %s. Status: %d", script_path, script_status);
+            }
+        } else {
+            SAH_TRACEZ_ERROR(ME, "SFPType is NULL");
+        }
+    }
 
     /* Any Custom functions can be added here for future use */
 
