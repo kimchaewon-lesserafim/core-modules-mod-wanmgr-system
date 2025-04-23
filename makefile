@@ -28,13 +28,9 @@ clean:
 
 install: all
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(DEST)/usr/lib/amx/modules/$(COMPONENT).so
-	$(INSTALL) -d -m 0755 $(DEST)/etc/amx/wan-manager/extensions/
-	$(INSTALL) -D -p -m 0644 odl/* $(DEST)/etc/amx/wan-manager/extensions/
 
 package: all
 	$(INSTALL) -D -p -m 0644 output/$(MACHINE)/$(COMPONENT).so $(PKGDIR)/usr/lib/amx/modules/$(COMPONENT).so
-	$(INSTALL) -d -m 0755 $(PKGDIR)/etc/amx/wan-manager/extensions/
-	$(INSTALL) -D -p -m 0644 odl/* $(PKGDIR)/etc/amx/wan-manager/extensions/
 	cd $(PKGDIR) && $(TAR) -czvf ../$(COMPONENT)-$(VERSION).tar.gz .
 	cp $(PKGDIR)../$(COMPONENT)-$(VERSION).tar.gz .
 	make -C packages
