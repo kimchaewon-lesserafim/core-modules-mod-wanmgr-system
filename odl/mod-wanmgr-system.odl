@@ -1,0 +1,9 @@
+%config {
+    %global extension_modules += "mod-wanmgr-system";
+}
+%populate {
+    object WANManager {
+        parameter ExtensionModules = "${extension_modules}";
+    }
+}
+

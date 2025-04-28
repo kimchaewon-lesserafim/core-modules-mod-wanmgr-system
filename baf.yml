@@ -35,6 +35,9 @@ artifacts:
     destination: "/usr/lib/amx/modules/$(COMPONENT).so"
     permissions: "0644"
     version: False
+  - source: "odl/extensions/*"
+    destination: "/etc/amx/wan-manager/extensions/"
+    permissions: "0644"
 
 dependencies:
   compile:
