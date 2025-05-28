@@ -102,6 +102,9 @@ static int request_system_update(UNUSED const char* function_name, amxc_var_t* a
     amxc_var_t ret1;
     const char* script_path = "/usr/sbin/sfp_change_handler.sh"; // Path to the script file
     char command[256];                                           // Buffer to hold the command to execute the script
+    int reboot = 1;
+    char output[128];
+    FILE* fp;
 
     amxc_var_init(&data);
     amxc_var_set_type(&data, AMXC_VAR_ID_HTABLE);
@@ -116,9 +119,25 @@ static int request_system_update(UNUSED const char* function_name, amxc_var_t* a
         if(sfp_type != NULL) {
             /* Execute the script with the retrieved value as an argument */
             snprintf(command, sizeof(command), "%s %s", script_path, sfp_type);
-            int script_status = system(command);
-            if(script_status != 0) {
-                SAH_TRACEZ_ERROR(ME, "Failed to execute script: %s. Status: %d", script_path, script_status);
+            /* Open a pipe to execute the command and read its output */
+            fp = popen(command, "r");
+            if(fp == NULL) {
+                SAH_TRACEZ_ERROR(ME, "Failed to run script");
+                goto exit;
+            }
+            /* Read the output of the command */
+            if(fgets(output, sizeof(output), fp) != NULL) {
+                /* Remove trailing newline character if present */
+                output[strcspn(output, "\n")] = '\0';
+
+                /* Check the output for specific conditions */
+                if(strcmp(output, "NOT_SUPPORTED") == 0) {
+                    SAH_TRACEZ_ERROR(ME, "Script returned NOT_SUPPORTED.");
+                    reboot = 0;
+                } else if(strcmp(output, "REBOOT_SYSTEM") == 0) {
+                    SAH_TRACEZ_ERROR(ME, "Script returned REBOOT. Rebooting the system.");
+                    reboot = 1;
+                }
             }
         } else {
             SAH_TRACEZ_ERROR(ME, "SFPType is NULL");
@@ -126,15 +145,17 @@ static int request_system_update(UNUSED const char* function_name, amxc_var_t* a
     }
 
     /* Any Custom functions can be added here for future use */
+    if(reboot) {
+        bus_ctx = amxb_be_who_has("Device.");
+        when_null_trace(bus_ctx, exit, ERROR, "Failed to get the context bus.");
 
-    bus_ctx = amxb_be_who_has("Device.");
-    when_null_trace(bus_ctx, exit, ERROR, "Failed to get the context bus.");
-
-    amxc_var_add_key(cstring_t, &data, "Cause", "LocalReboot");
-    amxc_var_add_key(cstring_t, &data, "Reason", "WanModeMGR");
-    SAH_TRACEZ_ERROR(ME, "Calling device.reboot from WMM");
-    rv = amxb_call(bus_ctx, "Device.", "Reboot", &data, &ret1, 5);
-    when_failed_trace(rv, exit, ERROR, "Failed to call Device.Reboot(): %d", rv);
+        amxc_var_add_key(cstring_t, &data, "Cause", "LocalReboot");
+        amxc_var_add_key(cstring_t, &data, "Reason", "WanModeMGR");
+        SAH_TRACEZ_ERROR(ME, "Calling device.reboot from WMM");
+        rv = amxb_call(bus_ctx, "Device.", "Reboot", &data, &ret1, 5);
+        when_failed_trace(rv, exit, ERROR, "Failed to call Device.Reboot(): %d", rv);
+        reboot = 0;
+    }
 
 exit:
     amxc_var_clean(&data);
